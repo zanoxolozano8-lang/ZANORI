@@ -4,610 +4,782 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZANORI</title>
+<title>ZANORI V3</title>
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#101014;--side:#131318;--panel:#1b1b22;--panel2:#24242c;--border:#303039;--text:#f5f5f7;--muted:#9999a5;--blue:#477cff}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden}
-button,input,textarea{font:inherit}
+:root{--bg:#101014;--side:#141419;--panel:#1c1c23;--panel2:#25252d;--border:#34343d;--text:#f5f5f7;--muted:#9999a5;--accent:#477cff}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer;color:white}
 .hidden{display:none!important}
-button:active{transform:scale(.98)}
-#auth{min-height:100vh;display:grid;place-items:center;padding:20px}
-.authbox{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--border);padding:30px;border-radius:15px}
-.logo{font-size:27px;font-weight:1000;letter-spacing:-1px}
+.logo{font-size:26px;font-weight:1000;letter-spacing:-1px}
 .logo span{color:#e52d42}
 .muted{color:var(--muted);font-size:13px}
-.field{width:100%;background:#101015;color:white;padding:13px;border:1px solid var(--border);border-radius:8px;margin:7px 0;outline:none}
-.field:focus{border-color:var(--blue)}
-.primary{background:var(--blue);border:0;border-radius:8px;padding:11px 17px;font-weight:bold}
-.secondary{background:#292930;border:1px solid #383840;border-radius:8px;padding:10px 14px}
-.danger{color:#ff6979}
-.topbar{height:64px;position:fixed;z-index:20;top:0;left:0;right:0;background:#19191e;border-bottom:1px solid #333;display:flex;align-items:center;padding:0 20px;gap:30px}
-.toplinks{display:flex;gap:35px;margin-left:30px;align-items:center}
-.toplinks button{background:none;border:0;font-weight:bold;color:#eee}
-.toplinks button:hover{color:#739aff}
-.topsearch{margin-left:auto;width:220px;background:#24242c;border:1px solid #41414b;border-radius:9px;color:white;padding:9px 12px}
-.topright{display:flex;gap:17px;align-items:center;font-weight:bold}
-.iconbutton{background:none;border:0;font-size:20px}
-.sidebar{position:fixed;top:64px;bottom:0;left:0;width:245px;background:#131318;border-right:1px solid #333;overflow-y:auto;padding:14px 12px;z-index:10}
-.sideuser{display:flex;align-items:center;gap:12px;padding:5px 10px 18px}
-.miniavatar{width:32px;height:32px;border-radius:50%;background:#34343d;display:grid;place-items:center;overflow:hidden}
+.topbar{height:43px;position:fixed;top:0;left:0;right:0;z-index:20;background:#19191e;border-bottom:1px solid #34343d;display:flex;align-items:center;padding:0 17px;gap:30px}
+.toplinks{display:flex;gap:30px}
+.toplinks button{background:none;border:0;font-weight:bold}
+.toplinks button:hover{color:var(--accent)}
+.topsearch{margin-left:auto;background:#24242c;color:white;border:1px solid #41414b;border-radius:8px;padding:8px 12px;width:190px}
+.topright{display:flex;align-items:center;gap:15px;font-size:13px;font-weight:bold}
+.iconbutton{background:none;border:0;font-size:19px}
+.sidebar{position:fixed;top:43px;bottom:0;left:0;width:245px;background:var(--side);border-right:1px solid #34343d;overflow-y:auto;padding:12px;z-index:10}
+.sideuser{display:flex;align-items:center;gap:12px;padding:5px 10px 17px}
+.miniavatar{height:34px;width:34px;border-radius:50%;background:#34343d;display:grid;place-items:center;overflow:hidden}
 .miniavatar img{width:100%;height:100%;object-fit:cover}
-.sidebtn{width:100%;display:flex;align-items:center;gap:14px;padding:12px 13px;margin:2px 0;border:0;border-radius:9px;background:none;color:#e0e0e5;text-align:left;font-weight:bold}
-.sidebtn .ico{font-size:19px;width:20px;text-align:center}
-.sidebtn:hover,.sidebtn.active{background:#29292f}
-.sidebtn.active{border-left:3px solid #527fff}
-.side-label{color:#777782;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:20px 13px 7px}
-.content{margin-left:245px;padding-top:64px;min-height:100vh}
-.promo{height:47px;background:#f2f2f2;color:#202027;display:flex;align-items:center;justify-content:center;font-size:15px}
-.main{max-width:1050px;margin:auto;padding:28px 30px 100px}
+.sidebtn{width:100%;display:flex;align-items:center;gap:14px;padding:12px;border:0;border-radius:8px;background:none;color:#e2e2e8;text-align:left;font-weight:bold;margin:2px 0}
+.sidebtn .ico{width:20px;font-size:19px;text-align:center}
+.sidebtn:hover,.sidebtn.active{background:#292930}
+.sidebtn.active{border-left:3px solid var(--accent)}
+.side-label{font-size:10px;color:#777;padding:20px 12px 7px;letter-spacing:1.5px}
+.content{margin-left:245px;padding-top:43px;min-height:100vh}
+.promo{height:39px;background:#f3f3f3;color:#222;display:flex;align-items:center;justify-content:center;font-size:14px}
+.main{max-width:1050px;margin:auto;padding:27px 30px 100px}
 .page{display:none}
 .page.active{display:block}
-.profile-hero{position:relative}
-.stage{height:270px;background:radial-gradient(ellipse at 50% 45%,#363640,#202027 65%,#19191f);border-radius:10px;position:relative;overflow:hidden;border:1px solid #2d2d35}
-.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,#ffffff17 1px,transparent 2px),radial-gradient(circle at 75% 65%,#ffffff18 2px,transparent 3px);background-size:130px 110px}
-.stage-tools{position:absolute;right:12px;top:12px;z-index:3}
-.stage-tools button{background:#34343d;border:0;border-radius:8px;padding:12px;font-weight:bold}
-.avatar-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-45%);height:225px;width:180px;display:flex;justify-content:center;align-items:center;cursor:pointer}
-.avatar-stage img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 12px #000)}
-.avatar-art{position:relative;width:105px;height:190px;filter:drop-shadow(0 10px 8px #000);transition:.3s}
-.avatar-art:hover{transform:rotateY(15deg) translateY(-5px)}
-.avatar-hair{position:absolute;top:4px;left:24px;width:60px;height:58px;background:#401b1b;border-radius:48% 48% 25% 25%;z-index:2}
-.avatar-face{position:absolute;top:25px;left:30px;width:49px;height:49px;background:#d6a18d;border-radius:40%}
-.avatar-eyes{position:absolute;top:43px;left:39px;color:#222;z-index:3;font-size:13px}
-.avatar-body{position:absolute;top:76px;left:15px;width:80px;height:70px;background:#17171c;border:3px solid #08080b;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.avatar-legs{position:absolute;top:140px;left:28px;width:62px;height:45px;background:#444650;clip-path:polygon(0 0,100% 0,90% 100%,55% 100%,48% 15%,38% 100%,0 100%)}
-.avatar-weapon{position:absolute;left:103px;top:5px;height:175px;width:5px;background:#202a32;transform:rotate(5deg);box-shadow:0 0 8px #39e5e0}
-.avatar-weapon:before{content:"";position:absolute;top:-5px;left:-5px;width:15px;height:35px;background:#40e8db;filter:blur(5px)}
-.avatar-weapon:after{content:"";position:absolute;top:-9px;left:-2px;width:9px;height:20px;background:#6bfff1}
-.bubble{position:absolute;bottom:18px;left:15px;padding:10px 14px;border-radius:20px;background:#25252c;border:1px solid #41414b;font-size:12px;z-index:3}
-.bubble:after{content:"";position:absolute;right:10px;bottom:-9px;width:15px;height:15px;background:#25252c;border-right:1px solid #41414b;border-bottom:1px solid #41414b;transform:rotate(45deg)}
-.profile-row{display:flex;align-items:center;gap:14px;position:relative;padding:0 0 15px;margin-top:-18px;flex-wrap:wrap}
-.bigavatar{width:110px;height:110px;border-radius:50%;background:#222229;border:5px solid var(--bg);display:grid;place-items:center;font-size:40px;overflow:hidden;z-index:2}
-.bigavatar img{width:100%;height:100%;object-fit:cover}
-.profile-heading{padding-top:25px;flex:1;min-width:150px}
-.profile-heading h1{font-size:25px;margin:0 0 4px}
-.profile-actions{display:flex;gap:8px;align-items:center;padding-top:25px}
-.profile-actions button{font-size:12px;font-weight:bold}
-.profile-stats{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 14px}
-.pill{background:#292930;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.pill span{color:#aaa}
-.bio{font-size:13px;line-height:1.6;color:#ccc;margin:12px 0 20px}
-.tabs{display:flex;border-bottom:1px solid #393941;gap:30px;overflow-x:auto}
-.tab{padding:14px 8px;background:none;border:0;border-bottom:2px solid transparent;color:#aaa;font-weight:bold;white-space:nowrap}
-.tab.active{color:white;border-color:white}
-.tabcontent{padding-top:20px;min-height:170px}
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:18px;margin-bottom:15px}
 .panel h2{font-size:17px;margin:0 0 15px}
-.statsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:#222229;border-radius:9px;padding:15px}
-.stat strong{font-size:23px;display:block}
-.stat small{color:#999}
+.stage{height:270px;background:radial-gradient(ellipse at center,#373741,#202027 70%);border:1px solid #303039;border-radius:10px;position:relative;overflow:hidden}
+#avatarCanvas{width:100%;height:100%;display:block}
+.stage-tools{position:absolute;right:12px;top:12px;z-index:3}
+.stage-tools button{background:#34343d;border:0;border-radius:8px;padding:11px}
+.bubble{position:absolute;bottom:16px;left:15px;background:#25252c;border:1px solid #41414b;padding:10px 14px;border-radius:20px;font-size:12px;z-index:2}
+.profile-row{display:flex;align-items:center;gap:14px;margin-top:-18px;position:relative;flex-wrap:wrap}
+.bigavatar{height:100px;width:100px;border-radius:50%;background:#24242c;border:5px solid var(--bg);display:grid;place-items:center;font-size:35px;overflow:hidden;z-index:2}
+.bigavatar img{width:100%;height:100%;object-fit:cover}
+.profile-heading{padding-top:24px;flex:1;min-width:130px}
+.profile-heading h1{font-size:25px;margin:0 0 5px}
+.profile-actions{display:flex;gap:8px;padding-top:25px;flex-wrap:wrap}
+.primary{background:var(--accent);border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
+.secondary{background:#292930;border:1px solid #3c3c45;border-radius:8px;padding:10px 14px}
+.field{width:100%;background:#101015;color:white;border:1px solid #3a3a43;border-radius:8px;padding:12px;margin:7px 0;outline:none}
+.field:focus{border-color:var(--accent)}
+.profile-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{background:#292930;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:bold}
+.bio{font-size:13px;color:#ccc;line-height:1.6;margin:14px 0}
+.tabs{display:flex;gap:28px;border-bottom:1px solid #383840;overflow:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:14px 8px;color:#aaa;white-space:nowrap;font-weight:bold}
+.tab.active{border-color:white;color:white}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px}
-.tile{background:#202027;border:1px solid #34343e;border-radius:10px;overflow:hidden}
-.tile-art{height:105px;background:linear-gradient(140deg,#343442,#18181e);display:grid;place-items:center;font-size:38px}
+.tile{background:#202027;border:1px solid #373740;border-radius:10px;overflow:hidden}
+.tile-art{height:105px;display:grid;place-items:center;font-size:40px;background:linear-gradient(140deg,#343442,#19191f)}
 .tile-info{padding:12px}
 .tile-info p{font-size:12px;color:#999}
 .tile-info button{width:100%}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .space{justify-content:space-between}
-.userrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #333}
-.userrow .miniavatar{width:42px;height:42px}
+.statsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#24242c;padding:15px;border-radius:9px}
+.stat strong{font-size:23px;display:block}
+.stat small{color:#999}
+.userrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34343d}
 .userrow .grow{flex:1}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:8}
-.chatdock{position:fixed;right:20px;bottom:0;display:flex;gap:8px;z-index:30;align-items:end}
-.chatwindow{width:280px;height:310px;background:#1d1d24;border:1px solid #42424c;border-radius:12px 12px 0 0;display:flex;flex-direction:column;box-shadow:0 0 20px #0008}
-.chathead{padding:12px;display:flex;justify-content:space-between;border-bottom:1px solid #383840;font-weight:bold}
-.chatmessages{flex:1;padding:10px;overflow:auto;font-size:13px}
-.chatinput{display:flex;padding:8px;gap:5px}
-.chatinput input{min-width:0;flex:1;background:#101015;color:white;border:1px solid #383840;border-radius:7px;padding:9px}
-.chatbar{background:#202027;border:1px solid #42424c;padding:14px 18px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:bold}
-.modalbg{position:fixed;inset:0;background:#000b;z-index:50;display:grid;place-items:center;padding:20px}
-.modal{width:100%;max-width:450px;background:#1c1c23;border:1px solid #41414b;border-radius:13px;padding:22px;max-height:90vh;overflow:auto}
+.avatar-small{width:42px;height:42px;border-radius:50%;background:#333;display:grid;place-items:center;overflow:hidden}
+.modalbg{position:fixed;inset:0;background:#000b;z-index:50;display:grid;place-items:center;padding:15px}
+.modal{background:#1c1c23;border:1px solid #444;border-radius:13px;padding:22px;width:100%;max-width:450px;max-height:90vh;overflow:auto}
 .modalhead{display:flex;justify-content:space-between;align-items:center}
 .modalhead button{background:none;border:0;font-size:22px}
-.snowflake{position:absolute;color:white;animation:fall linear infinite;opacity:.7}
-@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(105vh)}}
-#toast{position:fixed;top:75px;right:20px;background:#292930;border:1px solid #444;padding:13px 18px;border-radius:9px;z-index:100;display:none}
+.chatdock{position:fixed;bottom:0;right:20px;z-index:30}
+.chatwindow{width:300px;height:320px;background:#1d1d24;border:1px solid #444;border-radius:12px 12px 0 0;display:flex;flex-direction:column}
+.chathead{padding:12px;border-bottom:1px solid #444;display:flex;justify-content:space-between}
+.chatmessages{flex:1;padding:10px;overflow:auto;font-size:13px}
+.chatinput{display:flex;padding:8px;gap:5px}
+.chatinput input{min-width:0;flex:1;background:#111;color:white;border:1px solid #444;border-radius:7px;padding:9px}
+.chatbar{padding:14px 20px;background:#24242c;border:1px solid #444;border-radius:12px 12px 0 0;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:8}
+.snowflake{position:absolute;color:white;animation:fall linear infinite;opacity:.6}
+@keyframes fall{to{transform:translateY(105vh)}}
+#toast{position:fixed;right:20px;top:60px;background:#292930;border:1px solid #444;border-radius:8px;padding:14px;z-index:100;display:none}
+.progress{height:8px;background:#333;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--accent)}
+#auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.authbox{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--border);padding:30px;border-radius:15px}
 @media(max-width:850px){
- .sidebar{width:65px;padding:10px 5px}
- .sidebtn{justify-content:center;padding:13px 3px;font-size:0}
- .sidebtn .ico{font-size:19px}
- .side-label,.sideuser .side-name{display:none}
- .content{margin-left:65px}
- .toplinks{gap:12px;margin-left:5px}
- .toplinks button{font-size:11px}
- .topsearch{width:120px}
- .main{padding:15px}
- .stage{height:230px}
+.sidebar{width:65px;padding:8px 5px}
+.sidebtn{justify-content:center;padding:13px 3px;font-size:0}
+.sidebtn .ico{font-size:19px}
+.side-label,.sideuser div:last-child{display:none}
+.content{margin-left:65px}
+.toplinks{gap:10px}
+.toplinks button{font-size:11px}
+.main{padding:18px 14px}
+.statsgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:550px){
- .topbar{gap:10px;padding:0 10px}
- .toplinks{display:none}
- .topsearch{margin-left:auto;width:120px}
- .topright{gap:8px}
- .profile-actions{width:100%;padding:0 0 10px 10px}
- .profile-actions button{flex:1}
- .bigavatar{width:85px;height:85px}
- .statsgrid{grid-template-columns:repeat(2,1fr)}
- .chatwindow{width:calc(100vw - 90px)}
+.topbar{height:48px;gap:9px;padding:0 10px}
+.sidebar{top:48px}
+.content{padding-top:48px}
+.toplinks{display:none}
+.topsearch{width:115px}
+.profile-actions{padding:0;width:100%}
+.profile-actions button{flex:1;font-size:11px}
 }
 </style>
 </head>
 <body>
 
 <div id="auth">
- <div class="authbox">
-  <div class="logo">ZANO<span>RI</span></div>
-  <p class="muted">YOUR WORLD. YOUR AVATAR. YOUR COMMUNITY.</p>
-  <div id="loginForm">
-   <h2>Welcome back</h2>
-   <input class="field" id="loginUser" placeholder="Username">
-   <input class="field" id="loginPass" type="password" placeholder="Password">
-   <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
-   <p class="muted">New here? <a href="#" onclick="showRegister()">Create account</a></p>
-  </div>
-  <div id="registerForm" class="hidden">
-   <h2>Create account</h2>
-   <input class="field" id="regUser" placeholder="Username">
-   <input class="field" id="regPass" type="password" placeholder="Password">
-   <button class="primary" style="width:100%" onclick="register()">REGISTER</button>
-   <p class="muted">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
-  </div>
-  <p id="authMsg" class="muted"></p>
- </div>
+<div class="authbox">
+<div class="logo">ZANO<span>RI</span></div>
+<p class="muted">YOUR WORLD. YOUR AVATAR. YOUR COMMUNITY.</p>
+<div id="loginForm">
+<h2>Welcome back</h2>
+<input class="field" id="loginUser" placeholder="Username">
+<input class="field" id="loginPass" type="password" placeholder="Password">
+<button class="primary" style="width:100%" onclick="login()">LOGIN</button>
+<p class="muted">New player? <a href="#" onclick="showRegister()">Create account</a></p>
+</div>
+<div id="registerForm" class="hidden">
+<h2>Create account</h2>
+<input class="field" id="regUser" placeholder="Username">
+<input class="field" id="regPass" type="password" placeholder="Password">
+<button class="primary" style="width:100%" onclick="register()">REGISTER</button>
+<p class="muted">Already registered? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
+<p id="authMsg" class="muted"></p>
+</div>
 </div>
 
 <div id="app" class="hidden">
- <header class="topbar">
-  <div class="logo">ZANO<span>RI</span></div>
-  <div class="toplinks">
-   <button onclick="navigate('charts')">Charts</button>
-   <button onclick="navigate('marketplace')">Marketplace</button>
-   <button onclick="navigate('create')">Create</button>
-   <button onclick="navigate('korbux')">Korbux</button>
-  </div>
-  <input class="topsearch" placeholder="⌕ Search" id="searchBox" oninput="search(this.value)">
-  <div class="topright">
-   <span id="topUsername">Player</span>
-   <button class="iconbutton" onclick="navigate('notifications')">♟</button>
-   <button class="iconbutton" onclick="navigate('inventory')">⬡ <span id="topCoins">0</span></button>
-   <button class="iconbutton" onclick="navigate('settings')">⚙</button>
-  </div>
- </header>
+<header class="topbar">
+<div class="logo">ZANO<span>RI</span></div>
+<div class="toplinks">
+<button onclick="navigate('charts')">Charts</button>
+<button onclick="navigate('marketplace')">Marketplace</button>
+<button onclick="navigate('create')">Create</button>
+<button onclick="navigate('korbux')">Korbux</button>
+</div>
+<input class="topsearch" id="searchBox" placeholder="⌕ Search" oninput="searchUsers(this.value)">
+<div class="topright">
+<span id="topName">Player</span>
+<button class="iconbutton" onclick="navigate('notifications')">♟</button>
+<button class="iconbutton" onclick="navigate('korbux')">⬡ <span id="topCoins">0</span></button>
+<button class="iconbutton" onclick="navigate('settings')">⚙</button>
+</div>
+</header>
 
- <aside class="sidebar">
-  <div class="sideuser">
-   <div class="miniavatar" id="sideAvatar">👤</div>
-   <div class="side-name"><b id="sideUsername">Player</b><div class="muted" id="sideHandle">@player</div></div>
-  </div>
-  <button class="sidebtn active" data-page="home" onclick="navigate('home')"><span class="ico">⌂</span>Home</button>
-  <button class="sidebtn" data-page="profile" onclick="navigate('profile')"><span class="ico">♙</span>Profile</button>
-  <button class="sidebtn" data-page="plus" onclick="navigate('plus')"><span class="ico">⬡</span>ZANORI Plus</button>
-  <button class="sidebtn" data-page="messages" onclick="navigate('messages')"><span class="ico">▱</span>Messages</button>
-  <button class="sidebtn" data-page="friends" onclick="navigate('friends')"><span class="ico">♧</span>Friends</button>
-  <button class="sidebtn" data-page="avatar" onclick="navigate('avatar')"><span class="ico">♟</span>Avatar</button>
-  <button class="sidebtn" data-page="inventory" onclick="navigate('inventory')"><span class="ico">▣</span>Inventory</button>
-  <button class="sidebtn" data-page="trade" onclick="navigate('trade')"><span class="ico">⇄</span>Trade</button>
-  <button class="sidebtn" data-page="korimons" onclick="navigate('korimons')"><span class="ico">✧</span>Korimons</button>
-  <button class="sidebtn" data-page="marketplace" onclick="navigate('marketplace')"><span class="ico">▤</span>Marketplace</button>
-  <button class="sidebtn" data-page="toystore" onclick="navigate('toystore')"><span class="ico">♧</span>Toy Store</button>
-  <button class="sidebtn" data-page="calendar" onclick="navigate('calendar')"><span class="ico">▦</span>Calendar</button>
-  <button class="sidebtn" data-page="communities" onclick="navigate('communities')"><span class="ico">♧</span>Communities</button>
-  <button class="sidebtn" data-page="donate" onclick="navigate('donate')"><span class="ico">♧</span>Donate & Rewards</button>
-  <div class="side-label">ACCOUNT</div>
-  <button class="sidebtn" data-page="settings" onclick="navigate('settings')"><span class="ico">⚙</span>Settings</button>
-  <button class="sidebtn" onclick="logout()"><span class="ico">↪</span>Logout</button>
- </aside>
+<aside class="sidebar">
+<div class="sideuser">
+<div class="miniavatar" id="sideAvatar">👤</div>
+<div><b id="sideName">Player</b><div class="muted" id="sideHandle">@player</div></div>
+</div>
+<button class="sidebtn" data-page="home" onclick="navigate('home')"><span class="ico">⌂</span>Home</button>
+<button class="sidebtn active" data-page="profile" onclick="navigate('profile')"><span class="ico">♙</span>Profile</button>
+<button class="sidebtn" data-page="plus" onclick="navigate('plus')"><span class="ico">⬡</span>ZANORI Plus</button>
+<button class="sidebtn" data-page="messages" onclick="navigate('messages')"><span class="ico">▱</span>Messages</button>
+<button class="sidebtn" data-page="friends" onclick="navigate('friends')"><span class="ico">♧</span>Friends</button>
+<button class="sidebtn" data-page="avatar" onclick="navigate('avatar')"><span class="ico">♟</span>Avatar</button>
+<button class="sidebtn" data-page="inventory" onclick="navigate('inventory')"><span class="ico">▣</span>Inventory</button>
+<button class="sidebtn" data-page="trade" onclick="navigate('trade')"><span class="ico">⇄</span>Trade</button>
+<button class="sidebtn" data-page="korimons" onclick="navigate('korimons')"><span class="ico">✧</span>Korimons</button>
+<button class="sidebtn" data-page="marketplace" onclick="navigate('marketplace')"><span class="ico">▤</span>Marketplace</button>
+<button class="sidebtn" data-page="toystore" onclick="navigate('toystore')"><span class="ico">♧</span>Toy Store</button>
+<button class="sidebtn" data-page="calendar" onclick="navigate('calendar')"><span class="ico">▦</span>Calendar</button>
+<button class="sidebtn" data-page="communities" onclick="navigate('communities')"><span class="ico">♧</span>Communities</button>
+<button class="sidebtn" data-page="donate" onclick="navigate('donate')"><span class="ico">♧</span>Donate & Rewards</button>
+<div class="side-label">ACCOUNT</div>
+<button class="sidebtn" data-page="settings" onclick="navigate('settings')"><span class="ico">⚙</span>Settings</button>
+<button class="sidebtn" onclick="logout()"><span class="ico">↪</span>Logout</button>
+</aside>
 
- <div class="content">
-  <div class="promo">Welcome to ZANORI — Discover your next adventure.</div>
-  <main class="main">
+<div class="content">
+<div class="promo">Welcome to ZANORI — Discover your next adventure.</div>
+<main class="main">
 
-   <section id="home" class="page">
-    <div class="panel">
-     <h1>Welcome to ZANORI</h1>
-     <p class="muted">Your gaming world. Discover players, customize your avatar and explore.</p>
-     <button class="primary" onclick="navigate('marketplace')">Explore marketplace</button>
-    </div>
-    <div class="panel">
-     <h2>Your account</h2>
-     <div class="statsgrid">
-      <div class="stat"><strong id="homeLevel">1</strong><small>LEVEL</small></div>
-      <div class="stat"><strong id="homeXP">0</strong><small>XP</small></div>
-      <div class="stat"><strong id="homeFriends">0</strong><small>FRIENDS</small></div>
-      <div class="stat"><strong id="homeRAP">0</strong><small>RAP</small></div>
-     </div>
-    </div>
-    <div class="panel">
-     <div class="row space"><h2>Discover</h2><button class="secondary" onclick="navigate('marketplace')">View all</button></div>
-     <div class="grid" id="homeGames"></div>
-    </div>
-   </section>
+<section id="home" class="page">
+<div class="panel"><h1>Welcome to ZANORI</h1><p class="muted">Discover players, explore experiences and build your identity.</p><button class="primary" onclick="navigate('marketplace')">EXPLORE</button></div>
+<div class="panel"><h2>Your account</h2><div class="statsgrid">
+<div class="stat"><strong id="homeLevel">1</strong><small>LEVEL</small></div>
+<div class="stat"><strong id="homeXP">0</strong><small>XP</small></div>
+<div class="stat"><strong id="homeFriends">0</strong><small>FRIENDS</small></div>
+<div class="stat"><strong id="homeRAP">0</strong><small>RAP</small></div>
+</div><p class="muted" id="xpLabel">0 / 100 XP</p><div class="progress"><div id="xpBar"></div></div></div>
+<div class="panel"><h2>Featured experiences</h2><div class="grid" id="homeGames"></div></div>
+<div class="panel"><h2>Community feed</h2><div id="feed"></div></div>
+</section>
 
-   <section id="profile" class="page active">
-    <div class="profile-hero">
-     <div class="stage" id="stage">
-      <div class="stage-tools"><button onclick="toggle3D()">3D</button></div>
-      <div class="avatar-stage" id="avatarStage" onclick="navigate('avatar')">
-       <div class="avatar-art" id="avatarArt">
-        <div class="avatar-hair"></div><div class="avatar-face"></div>
-        <div class="avatar-eyes">● ●</div><div class="avatar-body"></div><div class="avatar-legs"></div><div class="avatar-weapon"></div>
-       </div>
-      </div>
-      <div class="bubble" id="bubble">user stands for something</div>
-     </div>
-     <div class="profile-row">
-      <div class="bigavatar" id="bigAvatar">👤</div>
-      <div class="profile-heading">
-       <h1 id="profileUsername">Player</h1>
-       <b class="muted" id="profileHandle">@player</b>
-      </div>
-      <div class="profile-actions">
-       <button class="secondary" onclick="navigate('avatar')">EDIT AVATAR</button>
-       <button class="secondary" onclick="openModal('profileModal')">EDIT PROFILE</button>
-       <button class="secondary" onclick="showToast('More profile options coming soon')">•••</button>
-      </div>
-     </div>
-    </div>
-    <div class="profile-stats">
-     <div class="pill"><span id="friendsCount">0</span> Friends</div>
-     <div class="pill"><span id="followersCount">0</span> Followers</div>
-     <div class="pill"><span id="followingCount">0</span> Following</div>
-     <div class="pill"><span id="rapCount">0</span> RAP</div>
-    </div>
-    <div class="bio" id="profileBio">Welcome to my ZANORI profile.</div>
-    <div class="tabs">
-     <button class="tab active" onclick="profileTab('about',this)">About</button>
-     <button class="tab" onclick="profileTab('creations',this)">Creations</button>
-     <button class="tab" onclick="profileTab('collections',this)">Collections</button>
-     <button class="tab" onclick="profileTab('statistics',this)">Statistics</button>
-    </div>
-    <div class="tabcontent" id="profileTabContent">
-     <div class="panel"><h2>About</h2><p class="muted" id="aboutBio">Welcome to my profile.</p></div>
-    </div>
-   </section>
+<section id="profile" class="page active">
+<div class="stage">
+<canvas id="avatarCanvas"></canvas>
+<div class="stage-tools"><button onclick="toggleRotation()">ROTATE</button></div>
+<div class="bubble" id="statusBubble">user stands for something</div>
+</div>
+<div class="profile-row">
+<div class="bigavatar" id="bigAvatar">👤</div>
+<div class="profile-heading"><h1 id="profileName">Player</h1><b class="muted" id="profileHandle">@player</b></div>
+<div class="profile-actions">
+<button class="secondary" onclick="navigate('avatar')">EDIT AVATAR</button>
+<button class="secondary" onclick="openEdit()">EDIT PROFILE</button>
+<button class="secondary" onclick="showToast('More options coming soon')">•••</button>
+</div>
+</div>
+<div class="profile-stats">
+<div class="pill"><span id="friendCount">0</span> Friends</div>
+<div class="pill"><span id="followerCount">0</span> Followers</div>
+<div class="pill"><span id="followingCount">0</span> Following</div>
+<div class="pill"><span id="rapCount">0</span> RAP</div>
+</div>
+<div class="bio" id="profileBio">Welcome to my ZANORI profile.</div>
+<div class="tabs">
+<button class="tab active" onclick="profileTab('about',this)">About</button>
+<button class="tab" onclick="profileTab('creations',this)">Creations</button>
+<button class="tab" onclick="profileTab('collections',this)">Collections</button>
+<button class="tab" onclick="profileTab('statistics',this)">Statistics</button>
+</div>
+<div id="profileTabContent" style="padding-top:20px"></div>
+</section>
 
-   <section id="avatar" class="page">
-    <h1>Avatar Editor</h1><p class="muted">Customize your ZANORI character.</p>
-    <div class="panel">
-     <div class="stage" style="height:350px">
-      <div class="avatar-stage" style="height:280px">
-       <div class="avatar-art" id="editorArt">
-        <div class="avatar-hair"></div><div class="avatar-face"></div><div class="avatar-eyes">● ●</div><div class="avatar-body"></div><div class="avatar-legs"></div><div class="avatar-weapon"></div>
-       </div>
-      </div>
-     </div>
-     <h2>Character appearance</h2>
-     <label class="muted">Hair colour</label><input class="field" type="color" id="hairColor" value="#401b1b" onchange="changeHair(this.value)">
-     <label class="muted">Upload avatar image</label>
-     <input class="field" type="file" accept="image/*" id="avatarUpload" onchange="uploadAvatar(this)">
-     <button class="secondary" onclick="resetAvatar()">Reset avatar</button>
-    </div>
-    <div class="panel"><h2>Avatar accessories</h2><p class="muted">Purchase accessories in the marketplace.</p><button class="primary" onclick="navigate('marketplace')">Browse accessories</button></div>
-   </section>
+<section id="avatar" class="page">
+<h1>Avatar Editor</h1>
+<div class="panel">
+<div class="stage"><canvas id="editorCanvas"></canvas></div>
+<h2>Appearance</h2>
+<label class="muted">Hair colour</label><input type="color" class="field" id="hairColor" value="#491b1b" onchange="changeHair(this.value)">
+<label class="muted">Outfit colour</label><input type="color" class="field" id="outfitColor" value="#17171c" onchange="changeOutfit(this.value)">
+<label class="muted">Skin colour</label><input type="color" class="field" id="skinColor" value="#d6a18d" onchange="changeSkin(this.value)">
+<label class="muted">Upload profile image</label><input class="field" type="file" accept="image/*" onchange="uploadAvatar(this)">
+<button class="secondary" onclick="resetAvatar()">RESET AVATAR</button>
+</div>
+</section>
 
-   <section id="friends" class="page">
-    <h1>Friends</h1><p class="muted">Connect with other players.</p>
-    <div class="panel"><h2>Your friends</h2><div id="friendsList"></div></div>
-    <div class="panel"><h2>Discover players</h2><div id="suggestions"></div></div>
-   </section>
+<section id="friends" class="page">
+<h1>Friends</h1>
+<div class="panel"><h2>Your friends</h2><div id="friendsList"></div></div>
+<div class="panel"><h2>Discover players</h2><div id="suggestions"></div></div>
+</section>
 
-   <section id="messages" class="page">
-    <h1>Messages</h1><p class="muted">Your conversations.</p>
-    <div class="panel" id="messageList"><p class="muted">No conversations yet. Add friends to get started.</p></div>
-   </section>
+<section id="messages" class="page">
+<h1>Messages</h1>
+<div class="panel"><h2>Your conversations</h2><div id="messageList"></div></div>
+</section>
 
-   <section id="inventory" class="page">
-    <h1>Inventory</h1><p class="muted">Your owned items.</p>
-    <div class="grid" id="inventoryGrid"></div>
-   </section>
+<section id="inventory" class="page">
+<h1>Inventory</h1><div class="panel"><div class="grid" id="inventoryGrid"></div></div>
+</section>
 
-   <section id="marketplace" class="page">
-    <h1>Marketplace</h1><p class="muted">Discover accessories and cosmetics.</p>
-    <div class="panel"><div class="row space"><h2>Available items</h2><b>⬡ <span id="marketCoins">0</span></b></div><div class="grid" id="shopGrid"></div></div>
-   </section>
+<section id="marketplace" class="page">
+<h1>Marketplace</h1>
+<div class="panel"><div class="row space"><h2>Browse items</h2><b>⬡ <span id="marketBalance">0</span></b></div><div class="grid" id="shopGrid"></div></div>
+</section>
 
-   <section id="charts" class="page">
-    <h1>Charts</h1><p class="muted">Discover the top players.</p>
-    <div class="panel"><div id="chartsList"></div></div>
-   </section>
+<section id="charts" class="page">
+<h1>Charts</h1><div class="panel"><h2>Top players</h2><div id="chartsList"></div></div>
+</section>
 
-   <section id="create" class="page">
-    <h1>Create</h1><div class="panel"><h2>Create your own experience</h2><p class="muted">Your creator workspace.</p><input class="field" id="creationName" placeholder="Experience name"><textarea class="field" id="creationDesc" placeholder="Describe your experience"></textarea><button class="primary" onclick="createExperience()">PUBLISH EXPERIENCE</button><div id="creationList"></div></div>
-   </section>
+<section id="create" class="page">
+<h1>Creator Studio</h1>
+<div class="panel"><h2>Create a post</h2><textarea class="field" id="postText" rows="3" placeholder="Share something with the community..."></textarea><button class="primary" onclick="createPost()">PUBLISH POST</button></div>
+<div class="panel"><h2>Your creations</h2><div id="creationList"></div></div>
+</section>
 
-   <section id="korbux" class="page">
-    <h1>Korbux</h1><div class="panel"><h2>Your balance</h2><h1>⬡ <span id="coinBalance">0</span></h1><p class="muted">Demo currency for the ZANORI prototype.</p><button class="primary" onclick="earnCoins()">CLAIM DAILY REWARD</button></div>
-   </section>
+<section id="korbux" class="page">
+<h1>Korbux</h1>
+<div class="panel"><h2>Your balance</h2><h1>⬡ <span id="coinBalance">0</span></h1><p class="muted">Virtual demo currency.</p><button class="primary" onclick="dailyReward()">CLAIM DAILY REWARD</button></div>
+</section>
 
-   <section id="trade" class="page">
-    <h1>Trade</h1><div class="panel"><h2>Trading center</h2><p class="muted">Trade features are coming soon.</p></div>
-   </section>
-   <section id="korimons" class="page">
-    <h1>Korimons</h1><div class="panel"><h2>Collect Korimons</h2><p class="muted">Your collection is waiting to be created.</p><button class="primary" onclick="showToast('Korimon collection coming soon')">EXPLORE</button></div>
-   </section>
-   <section id="toystore" class="page">
-    <h1>Toy Store</h1><div class="panel"><h2>Featured toys</h2><div class="grid" id="toyGrid"></div></div>
-   </section>
-   <section id="calendar" class="page">
-    <h1>Calendar</h1><div class="panel"><h2>December 2026</h2><p class="muted">Community events will appear here.</p></div>
-   </section>
-   <section id="communities" class="page">
-    <h1>Communities</h1><div class="panel"><h2>Discover communities</h2><div class="grid" id="communityGrid"></div></div>
-   </section>
-   <section id="donate" class="page">
-    <h1>Donate & Rewards</h1><div class="panel"><h2>Support the community</h2><p class="muted">Community rewards and donations.</p></div>
-   </section>
-   <section id="plus" class="page">
-    <h1>ZANORI Plus</h1><div class="panel"><h2>Premium membership</h2><p class="muted">Premium features are coming soon.</p></div>
-   </section>
-   <section id="notifications" class="page">
-    <h1>Notifications</h1><div class="panel" id="notificationList"></div>
-   </section>
-   <section id="settings" class="page">
-    <h1>Settings</h1>
-    <div class="panel"><h2>Account settings</h2><button class="secondary" onclick="openModal('profileModal')">Edit profile</button><button class="secondary" onclick="logout()">Logout</button></div>
-    <div class="panel"><h2>Appearance</h2><label class="muted">Accent colour</label><input class="field" type="color" value="#477cff" onchange="document.documentElement.style.setProperty('--blue',this.value)"><label><input type="checkbox" id="snowToggle" checked onchange="toggleSnow(this.checked)"> Enable snowfall</label></div>
-   </section>
+<section id="trade" class="page">
+<h1>Trading Center</h1>
+<div class="panel"><h2>Send an item to a friend</h2><select class="field" id="tradeFriend"></select><select class="field" id="tradeItem"></select><button class="primary" onclick="sendTrade()">SEND TRADE</button></div>
+<div class="panel"><h2>Trade history</h2><div id="tradeHistory"></div></div>
+</section>
 
-  </main>
- </div>
+<section id="korimons" class="page"><h1>Korimons</h1><div class="panel"><h2>Your collection</h2><div class="grid" id="korimonGrid"></div><button class="primary" onclick="collectKorimon()">DISCOVER KORIMON</button></div></section>
+<section id="toystore" class="page"><h1>Toy Store</h1><div class="panel"><div class="grid" id="toyGrid"></div></div></section>
+<section id="calendar" class="page"><h1>Calendar</h1><div class="panel"><h2>Community calendar</h2><p class="muted">No events scheduled.</p></div></section>
+<section id="communities" class="page"><h1>Communities</h1><div class="panel"><div class="grid" id="communityGrid"></div></div></section>
+<section id="donate" class="page"><h1>Donate & Rewards</h1><div class="panel"><h2>Daily community reward</h2><p class="muted">Claim your daily 50 Korbux from the Korbux page.</p><button class="primary" onclick="navigate('korbux')">CLAIM REWARD</button></div></section>
+<section id="plus" class="page"><h1>ZANORI Plus</h1><div class="panel"><h2>Premium membership</h2><p class="muted">Premium membership features are not yet connected.</p></div></section>
+
+<section id="notifications" class="page"><h1>Notifications</h1><div class="panel" id="notificationList"></div></section>
+<section id="settings" class="page">
+<h1>Settings</h1>
+<div class="panel"><h2>Account</h2><button class="secondary" onclick="openEdit()">EDIT PROFILE</button><button class="secondary" onclick="logout()">LOG OUT</button></div>
+<div class="panel"><h2>Appearance</h2><label>Accent colour</label><input type="color" class="field" value="#477cff" onchange="document.documentElement.style.setProperty('--accent',this.value)"><label><input type="checkbox" checked onchange="toggleSnow(this.checked)"> Enable snowfall</label></div>
+<div class="panel"><h2>Account information</h2><p class="muted">Username: <span id="settingsUsername"></span></p><p class="muted">Account created: <span id="createdDate"></span></p></div>
+</section>
+
+</main>
+</div>
 </div>
 
 <div id="chatDock" class="chatdock hidden">
- <div id="chatWindow" class="chatwindow hidden">
-  <div class="chathead"><span>Chat</span><button class="iconbutton" onclick="toggleChat()">×</button></div>
-  <div class="chatmessages" id="chatMessages"><p class="muted">Welcome to ZANORI chat.</p></div>
-  <div class="chatinput"><input id="chatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">➤</button></div>
- </div>
- <div class="chatbar" onclick="toggleChat()">Chat　⌃</div>
+<div id="chatWindow" class="chatwindow hidden">
+<div class="chathead"><b>Chat</b><button onclick="toggleChat()" class="iconbutton">×</button></div>
+<div class="chatmessages" id="chatMessages"></div>
+<div class="chatinput"><input id="chatInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">➤</button></div>
+</div>
+<div class="chatbar" onclick="toggleChat()">Chat　⌃</div>
 </div>
 
-<div id="profileModal" class="modalbg hidden">
- <div class="modal">
-  <div class="modalhead"><h2>Edit profile</h2><button onclick="closeModal('profileModal')">×</button></div>
-  <label class="muted">Display name</label><input class="field" id="editName">
-  <label class="muted">Username</label><input class="field" id="editHandle">
-  <label class="muted">About me</label><textarea class="field" id="editBio" rows="3"></textarea>
-  <label class="muted">Status bubble</label><input class="field" id="editStatus">
-  <label class="muted">Profile banner</label><input class="field" type="color" id="editBanner">
-  <button class="primary" onclick="saveProfile()">SAVE CHANGES</button>
- </div>
+<div class="modalbg hidden" id="editModal">
+<div class="modal">
+<div class="modalhead"><h2>Edit profile</h2><button onclick="closeEdit()">×</button></div>
+<label class="muted">Display name</label><input class="field" id="editName">
+<label class="muted">Username</label><input class="field" id="editHandle">
+<label class="muted">Bio</label><textarea class="field" id="editBio"></textarea>
+<label class="muted">Status bubble</label><input class="field" id="editStatus">
+<label class="muted">Banner colour</label><input class="field" type="color" id="editBanner">
+<button class="primary" onclick="saveProfile()">SAVE CHANGES</button>
+</div>
 </div>
 
 <div id="toast"></div>
 <div id="snow"></div>
 
-<script>
-const KEY="zanori_v2_users";
+<script type="module">
+import * as THREE from "three";
+
+const KEY="zanori_v3_database";
+const SESSION="zanori_v3_session";
+
 let db=JSON.parse(localStorage.getItem(KEY)||'{"users":[]}');
 let me=null;
-let threeD=false;
-let chatOpen=false;
+let scene,camera,renderer,avatarGroup,rotation=true;
+let hairMaterial,outfitMaterial,skinMaterial;
+let activeChat=null;
 
 const items=[
- {name:"Dark Crown",icon:"👑",price:100},
- {name:"Shadow Wings",icon:"🪽",price:150},
- {name:"Golden Star",icon:"⭐",price:200},
- {name:"Dark Glasses",icon:"🕶️",price:75},
- {name:"Diamond Aura",icon:"💎",price:300},
- {name:"Fire Effect",icon:"🔥",price:250},
- {name:"Red Sword",icon:"⚔️",price:180},
- {name:"Ice Halo",icon:"❄️",price:220}
+{name:"Dark Crown",icon:"👑",price:100},
+{name:"Shadow Wings",icon:"🪽",price:150},
+{name:"Golden Star",icon:"⭐",price:200},
+{name:"Dark Glasses",icon:"🕶️",price:75},
+{name:"Diamond Aura",icon:"💎",price:300},
+{name:"Fire Effect",icon:"🔥",price:250},
+{name:"Red Sword",icon:"⚔️",price:180},
+{name:"Ice Halo",icon:"❄️",price:220},
+{name:"Void Mask",icon:"🎭",price:250},
+{name:"Neon Backpack",icon:"🎒",price:120},
+{name:"Golden Halo",icon:"⭕",price:350},
+{name:"Lightning Aura",icon:"⚡",price:400}
 ];
+
 const experiences=[
- {name:"RIVALS",icon:"⚔️",desc:"Competitive battles"},
- {name:"OBBY WORLD",icon:"🏃",desc:"Parkour adventures"},
- {name:"TOWER CLIMB",icon:"🗼",desc:"Reach the top"},
- {name:"RACING X",icon:"🏎️",desc:"Race your friends"},
- {name:"SURVIVAL",icon:"🌋",desc:"Survive the challenge"},
- {name:"PET WORLD",icon:"🐾",desc:"Collect pets"}
+{name:"RIVALS",icon:"⚔️",desc:"Competitive arena"},
+{name:"OBBY WORLD",icon:"🏃",desc:"Parkour challenges"},
+{name:"TOWER CLIMB",icon:"🗼",desc:"Reach the top"},
+{name:"RACING X",icon:"🏎️",desc:"Race your friends"},
+{name:"SURVIVAL",icon:"🌋",desc:"Survival adventure"},
+{name:"PET WORLD",icon:"🐾",desc:"Collect pets"},
+{name:"CITY LIFE",icon:"🏙️",desc:"Explore a city"},
+{name:"SPACE WARS",icon:"🚀",desc:"Explore space"}
 ];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function findUser(name){return db.users.find(u=>u.handle.toLowerCase()===name.toLowerCase())}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showToast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2500)}
-function showRegister(){loginForm.classList.add("hidden");registerForm.classList.remove("hidden")}
-function showLogin(){registerForm.classList.add("hidden");loginForm.classList.remove("hidden")}
+function findUser(n){return db.users.find(u=>u.handle.toLowerCase()===n.toLowerCase())}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2500)}
+function notify(s){me.notifications.unshift({text:s,date:Date.now()});save()}
 
-function register(){
- let h=regUser.value.trim(),p=regPass.value;
- if(!/^[a-zA-Z0-9_]{3,18}$/.test(h)){authMsg.textContent="Use 3–18 letters, numbers or underscores.";return}
- if(p.length<4){authMsg.textContent="Password must be at least 4 characters.";return}
- if(findUser(h)){authMsg.textContent="Username already exists.";return}
- me={handle:h,name:h,password:p,bio:"Welcome to my ZANORI profile.",status:"user stands for something",banner:"#282832",avatar:"",hair:"#401b1b",coins:0,xp:0,level:1,rap:0,friends:[],followers:[],following:[],inventory:[],notifications:[],played:[],creations:[],messages:[],lastReward:""};
- db.users.push(me);save();localStorage.setItem("zanori_v2_session",h);openApp();
-}
-function login(){
- let u=findUser(loginUser.value.trim());
- if(!u||u.password!==loginPass.value){authMsg.textContent="Incorrect login details.";return}
- me=u;localStorage.setItem("zanori_v2_session",u.handle);openApp();
-}
-function logout(){me=null;localStorage.removeItem("zanori_v2_session");app.classList.add("hidden");auth.classList.remove("hidden");showLogin()}
-function openApp(){auth.classList.add("hidden");app.classList.remove("hidden");chatDock.classList.remove("hidden");refresh();navigate("profile");makeSnow()}
+window.showRegister=()=>{$("loginForm").classList.add("hidden");$("registerForm").classList.remove("hidden")}
+window.showLogin=()=>{$("registerForm").classList.add("hidden");$("loginForm").classList.remove("hidden")};
 
-function navigate(id){
+window.register=()=>{
+ let h=$("regUser").value.trim(),p=$("regPass").value;
+ if(!/^[a-zA-Z0-9_]{3,18}$/.test(h))return $("authMsg").textContent="Username must be 3–18 letters, numbers or underscores.";
+ if(p.length<4)return $("authMsg").textContent="Password must have at least 4 characters.";
+ if(findUser(h))return $("authMsg").textContent="Username already taken.";
+ me={
+ handle:h,name:h,password:p,bio:"Welcome to my ZANORI profile.",
+ status:"user stands for something",banner:"#292933",
+ avatar:"",hair:"#491b1b",outfit:"#17171c",skin:"#d6a18d",
+ xp:0,level:1,rap:0,coins:0,
+ friends:[],followers:[],following:[],
+ inventory:[],equipped:[],played:[],
+ notifications:[],posts:[],creations:[],
+ messages:{},trades:[],korimons:[],lastReward:"",created:Date.now()
+ };
+ db.users.push(me);save();localStorage.setItem(SESSION,h);openApp();
+};
+
+window.login=()=>{
+ let u=findUser($("loginUser").value.trim());
+ if(!u||u.password!==$("loginPass").value)return $("authMsg").textContent="Incorrect username or password.";
+ me=u;localStorage.setItem(SESSION,u.handle);openApp();
+};
+
+function openApp(){
+ $("auth").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("chatDock").classList.remove("hidden");
+ refresh();
+ init3D();
+ makeSnow();
+ navigate("profile");
+}
+
+window.logout=()=>{
+ me=null;localStorage.removeItem(SESSION);
+ $("app").classList.add("hidden");$("chatDock").classList.add("hidden");
+ $("auth").classList.remove("hidden");showLogin();
+};
+
+window.navigate=id=>{
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- let page=document.getElementById(id);
- if(page)page.classList.add("active");
+ $(id)?.classList.add("active");
  document.querySelectorAll(".sidebtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  refresh();
+ if(id==="avatar")resize3D();
+};
+
+function init3D(){
+ const canvas=$("avatarCanvas");
+ if(!canvas||renderer)return;
+ scene=new THREE.Scene();
+ scene.background=null;
+ camera=new THREE.PerspectiveCamera(38,1,.1,100);
+ camera.position.set(0,2.1,7);
+ renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+ scene.add(new THREE.HemisphereLight(0xffffff,0x303040,2));
+ const light=new THREE.DirectionalLight(0xffffff,3);
+ light.position.set(4,7,5);scene.add(light);
+ const rim=new THREE.PointLight(0x43e9e1,20,10);
+ rim.position.set(-3,3,2);scene.add(rim);
+
+ avatarGroup=new THREE.Group();scene.add(avatarGroup);
+ hairMaterial=new THREE.MeshStandardMaterial({color:me.hair,roughness:.8});
+ outfitMaterial=new THREE.MeshStandardMaterial({color:me.outfit,roughness:.7});
+ skinMaterial=new THREE.MeshStandardMaterial({color:me.skin,roughness:.8});
+ buildAvatar();
+ resize3D();
+
+ const animate=()=>{
+  requestAnimationFrame(animate);
+  if(rotation&&avatarGroup)avatarGroup.rotation.y+=.004;
+  renderer.render(scene,camera);
+ };
+ animate();
 }
-function addXP(n){
- me.xp+=n;
- let lvl=Math.floor(me.xp/100)+1;
- if(lvl>me.level){me.level=lvl;notify("You reached level "+lvl+"!")}
- save();refresh();
+
+function resize3D(){
+ if(!renderer)return;
+ let c=$("avatarCanvas");
+ renderer.setSize(c.clientWidth,c.clientHeight);
+ camera.aspect=c.clientWidth/Math.max(c.clientHeight,1);
+ camera.updateProjectionMatrix();
 }
-function notify(s){me.notifications.unshift(s);save()}
+
+function box(parent,x,y,z,w,h,d,mat){
+ let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+
+function buildAvatar(){
+ if(!avatarGroup)return;
+ avatarGroup.clear();
+
+ const hair=new THREE.MeshStandardMaterial({color:me.hair,roughness:.8});
+ const outfit=new THREE.MeshStandardMaterial({color:me.outfit,roughness:.8});
+ const skin=new THREE.MeshStandardMaterial({color:me.skin,roughness:.8});
+ const black=new THREE.MeshStandardMaterial({color:0x111116});
+ const pants=new THREE.MeshStandardMaterial({color:0x414550});
+ const glow=new THREE.MeshStandardMaterial({color:0x27e8e0,emissive:0x12cfc9,emissiveIntensity:2});
+
+ box(avatarGroup,0,1.15,0,.8,.9,.45,outfit);
+ box(avatarGroup,-.28,.1,0,.3,1,.35,pants);
+ box(avatarGroup,.28,.1,0,.3,1,.35,pants);
+
+ box(avatarGroup,-.56,1.18,0,.23,.8,.28,outfit);
+ box(avatarGroup,.56,1.18,0,.23,.8,.28,outfit);
+ box(avatarGroup,0,1.85,0,.57,.65,.53,skin);
+ box(avatarGroup,0,2.13,-.01,.64,.37,.59,hair);
+ box(avatarGroup,-.22,1.95,.275,.08,.06,.03,black);
+ box(avatarGroup,.22,1.95,.275,.08,.06,.03,black);
+
+ // Hair spikes
+ for(let i=0;i<7;i++){
+  let a=new THREE.Mesh(new THREE.ConeGeometry(.13,.48,5),hair);
+  a.position.set((i-3)*.13,2.47+Math.random()*.12,0);
+  a.rotation.z=(i-3)*-.17;
+  avatarGroup.add(a);
+ }
+
+ // Sword
+ let sword=box(avatarGroup,.95,1.7,0,.08,2.3,.08,glow);
+ sword.rotation.z=-.12;
+ box(avatarGroup,.95,.55,0,.4,.09,.12,black);
+}
+
+window.changeHair=c=>{me.hair=c;save();buildAvatar()};
+window.changeOutfit=c=>{me.outfit=c;save();buildAvatar()};
+window.changeSkin=c=>{me.skin=c;save();buildAvatar()};
+window.toggleRotation=()=>{rotation=!rotation;toast(rotation?"Avatar rotation enabled":"Avatar rotation paused")};
+
+window.uploadAvatar=input=>{
+ let file=input.files[0];if(!file)return;
+ if(file.size>1500000)return toast("Image must be below 1.5MB");
+ let reader=new FileReader();
+ reader.onload=()=>{me.avatar=reader.result;save();refresh();toast("Avatar image updated")};
+ reader.readAsDataURL(file);
+};
+
+window.resetAvatar=()=>{
+ me.avatar="";me.hair="#491b1b";me.outfit="#17171c";me.skin="#d6a18d";
+ save();refresh();buildAvatar();toast("Avatar reset");
+};
 
 function gameCard(g){
  return `<div class="tile"><div class="tile-art">${g.icon}</div><div class="tile-info"><b>${esc(g.name)}</b><p>${esc(g.desc)}</p><button class="primary" onclick="playGame('${esc(g.name)}')">PLAY</button></div></div>`;
 }
-function playGame(n){
+
+window.playGame=n=>{
  if(!me.played.includes(n))me.played.unshift(n);
- addXP(10);notify("You explored "+n+". +10 XP");showToast("+10 XP");
+ addXP(10);notify("You played "+n+". +10 XP");
+ toast("+10 XP");
+};
+
+function addXP(n){
+ me.xp+=n;me.level=Math.floor(me.xp/100)+1;
+ save();refresh();
 }
+
 function refresh(){
  if(!me)return;
- let level=me.level;
- topUsername.textContent=me.name;
- topCoins.textContent=me.coins;
- sideUsername.textContent=me.name;
- sideHandle.textContent="@"+me.handle;
- profileUsername.textContent=me.name;
- profileHandle.textContent="@"+me.handle;
- profileBio.textContent=me.bio;
- aboutBio.textContent=me.bio;
- bubble.textContent=me.status;
- friendsCount.textContent=me.friends.length;
- followersCount.textContent=me.followers.length;
- followingCount.textContent=me.following.length;
- rapCount.textContent=me.rap;
- homeLevel.textContent=level;
- homeXP.textContent=me.xp;
- homeFriends.textContent=me.friends.length;
- homeRAP.textContent=me.rap;
- marketCoins.textContent=me.coins;
- coinBalance.textContent=me.coins;
+ $("topName").textContent=me.name;
+ $("topCoins").textContent=me.coins;
+ $("sideName").textContent=me.name;
+ $("sideHandle").textContent="@"+me.handle;
+ $("profileName").textContent=me.name;
+ $("profileHandle").textContent="@"+me.handle;
+ $("profileBio").textContent=me.bio;
+ $("statusBubble").textContent=me.status;
+ $("friendCount").textContent=me.friends.length;
+ $("followerCount").textContent=me.followers.length;
+ $("followingCount").textContent=me.following.length;
+ $("rapCount").textContent=me.rap;
+ $("homeLevel").textContent=me.level;
+ $("homeXP").textContent=me.xp;
+ $("homeFriends").textContent=me.friends.length;
+ $("homeRAP").textContent=me.rap;
+ $("xpLabel").textContent=(me.xp%100)+" / 100 XP";
+ $("xpBar").style.width=(me.xp%100)+"%";
+ $("marketBalance").textContent=me.coins;
+ $("coinBalance").textContent=me.coins;
+ $("settingsUsername").textContent=me.handle;
+ $("createdDate").textContent=new Date(me.created).toLocaleDateString();
+
  if(me.avatar){
-  bigAvatar.innerHTML=`<img src="${me.avatar}">`;
-  sideAvatar.innerHTML=`<img src="${me.avatar}">`;
+  $("bigAvatar").innerHTML=`<img src="${me.avatar}">`;
+  $("sideAvatar").innerHTML=`<img src="${me.avatar}">`;
  }else{
-  bigAvatar.textContent="👤";sideAvatar.textContent="👤";
+  $("bigAvatar").textContent="👤";$("sideAvatar").textContent="👤";
  }
- stage.style.background=`radial-gradient(ellipse at 50% 45%,${me.banner},#202027 70%)`;
- homeGames.innerHTML=experiences.slice(0,4).map(gameCard).join("");
- shopGrid.innerHTML=items.map(i=>{
-  let owned=me.inventory.includes(i.name);
-  return `<div class="tile"><div class="tile-art">${i.icon}</div><div class="tile-info"><b>${i.name}</b><p>${owned?"Owned":i.price+" Korbux"}</p><button class="${owned?"secondary":"primary"}" onclick="buy('${i.name}')">${owned?"OWNED":"BUY"}</button></div></div>`;
- }).join("");
- toyGrid.innerHTML=items.slice(0,4).map(i=>`<div class="tile"><div class="tile-art">${i.icon}</div><div class="tile-info"><b>${i.name}</b><p>${i.price} Korbux</p><button class="primary" onclick="buy('${i.name}')">BUY</button></div></div>`).join("");
- inventoryGrid.innerHTML=me.inventory.length?me.inventory.map(n=>{let i=items.find(x=>x.name===n);return `<div class="tile"><div class="tile-art">${i?.icon||"🎁"}</div><div class="tile-info"><b>${esc(n)}</b><p>Owned item</p></div></div>`}).join(""):'<p class="muted">Your inventory is empty. Visit the marketplace to collect items.</p>';
- friendsList.innerHTML=me.friends.map(n=>userRow(n)).join("")||'<p class="muted">No friends yet.</p>';
- suggestions.innerHTML=db.users.filter(u=>u.handle!==me.handle&&!me.friends.includes(u.handle)).map(u=>userRow(u.handle,true)).join("")||'<p class="muted">No other players registered yet.</p>';
- chartsList.innerHTML=[...db.users].sort((a,b)=>b.xp-a.xp).map((u,i)=>`<div class="userrow"><b>#${i+1}</b><div class="grow"><b>${esc(u.name)}</b><p class="muted">@${esc(u.handle)}</p></div><b>${u.xp} XP</b></div>`).join("");
- notificationList.innerHTML=me.notifications.map(n=>`<div class="userrow">♢ ${esc(n)}</div>`).join("")||'<p class="muted">No notifications yet.</p>';
- creationList.innerHTML=me.creations.map(n=>`<div class="userrow">🎮 ${esc(n)}</div>`).join("");
- communityGrid.innerHTML=["Gaming","Trading","Developers","Creators"].map(n=>`<div class="tile"><div class="tile-art">♧</div><div class="tile-info"><b>${n}</b><p>Community</p><button class="primary" onclick="showToast('Community coming soon')">VIEW</button></div></div>`).join("");
- profileTabContent.innerHTML=`<div class="panel"><h2>About</h2><p class="muted">${esc(me.bio)}</p><p class="muted">Joined ${new Date(me.created).toLocaleDateString()}</p></div>`;
+
+ $("homeGames").innerHTML=experiences.slice(0,4).map(gameCard).join("");
+ $("shopGrid").innerHTML=items.map(itemCard).join("");
+ $("toyGrid").innerHTML=items.slice(0,6).map(itemCard).join("");
+
+ $("inventoryGrid").innerHTML=me.inventory.length?
+ me.inventory.map(n=>itemCard(items.find(i=>i.name===n)||{name:n,icon:"🎁",price:0},true)).join(""):'<p class="muted">Your inventory is empty.</p>';
+
+ $("friendsList").innerHTML=me.friends.map(n=>userRow(n,false)).join("")||'<p class="muted">No friends yet.</p>';
+ $("suggestions").innerHTML=db.users.filter(u=>u.handle!==me.handle&&!me.friends.includes(u.handle)).map(u=>userRow(u.handle,true)).join("")||'<p class="muted">No other players registered.</p>';
+
+ $("chartsList").innerHTML=[...db.users].sort((a,b)=>b.xp-a.xp).map((u,i)=>`<div class="userrow"><b>#${i+1}</b><div class="grow"><b>${esc(u.name)}</b><p class="muted">@${esc(u.handle)}</p></div><b>${u.xp} XP</b></div>`).join("");
+
+ $("notificationList").innerHTML=me.notifications.map(n=>`<div class="userrow">♢ ${esc(n.text)}</div>`).join("")||'<p class="muted">No notifications.</p>';
+
+ $("creationList").innerHTML=me.posts.map(p=>`<div class="panel"><b>${esc(me.name)}</b><p>${esc(p.text)}</p><small class="muted">${new Date(p.date).toLocaleString()}</small></div>`).join("")||'<p class="muted">No creations yet.</p>';
+
+ $("feed").innerHTML=db.users.flatMap(u=>u.posts.map(p=>({u,p}))).sort((a,b)=>b.p.date-a.p.date).map(x=>`<div class="userrow"><div class="grow"><b>${esc(x.u.name)}</b><p>${esc(x.p.text)}</p><small class="muted">${new Date(x.p.date).toLocaleString()}</small></div></div>`).join("")||'<p class="muted">No community posts yet.</p>';
+
+ $("tradeFriend").innerHTML=me.friends.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+ $("tradeItem").innerHTML=me.inventory.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+ $("tradeHistory").innerHTML=me.trades.map(t=>`<div class="userrow">${esc(t)}</div>`).join("")||'<p class="muted">No trades yet.</p>';
+
+ $("messageList").innerHTML=me.friends.map(n=>`<div class="userrow"><div class="grow"><b>${esc(n)}</b><p class="muted">Friend</p></div><button class="primary" onclick="startChat('${esc(n)}')">MESSAGE</button></div>`).join("")||'<p class="muted">Add friends to start conversations.</p>';
+
+ $("korimonGrid").innerHTML=me.korimons.map(k=>`<div class="tile"><div class="tile-art">${k}</div><div class="tile-info">Korimon</div></div>`).join("")||'<p class="muted">No Korimons collected.</p>';
+
+ $("communityGrid").innerHTML=["Gaming","Trading","Developers","Creators","RIVALS","Fashion"].map(n=>`<div class="tile"><div class="tile-art">♧</div><div class="tile-info"><b>${n}</b><p>Community</p><button class="primary" onclick="joinCommunity('${n}')">JOIN</button></div></div>`).join("");
+
+ if(renderer&&avatarGroup){
+  avatarGroup.children.forEach(o=>{
+   if(o.material?.color){
+    if(o.material.color.getHex()===new THREE.Color(0x491b1b).getHex())o.material.color.set(me.hair);
+   }
+  });
+ }
+ save();
 }
+
+function itemCard(i,owned=false){
+ let has=owned||me.inventory.includes(i.name);
+ return `<div class="tile"><div class="tile-art">${i.icon}</div><div class="tile-info"><b>${esc(i.name)}</b><p>${has?"Owned":i.price+" Korbux"}</p><button class="${has?"secondary":"primary"}" onclick="buyItem('${esc(i.name)}')">${has?"OWNED":"BUY"}</button></div></div>`;
+}
+
 function userRow(n,add){
  let u=findUser(n);if(!u)return "";
  return `<div class="userrow"><div class="miniavatar">${u.avatar?`<img src="${u.avatar}">`:"👤"}</div><div class="grow"><b>${esc(u.name)}</b><p class="muted">@${esc(u.handle)}</p></div>${add?`<button class="primary" onclick="addFriend('${esc(n)}')">ADD</button>`:`<button class="secondary" onclick="removeFriend('${esc(n)}')">REMOVE</button>`}</div>`;
 }
-function addFriend(n){
- let u=findUser(n);if(!u||me.friends.includes(n)||n===me.handle)return;
- me.friends.push(n);u.followers.push(me.handle);
- notify(n+" added to your friends.");
- u.notifications.unshift(me.handle+" added you as a friend.");
- save();refresh();showToast("Friend added");
-}
-function removeFriend(n){
+
+window.addFriend=n=>{
+ let u=findUser(n);
+ if(!u||me.friends.includes(n)||n===me.handle)return;
+ me.friends.push(n);me.following.push(n);
+ if(!u.followers.includes(me.handle))u.followers.push(me.handle);
+ u.notifications.unshift({text:me.handle+" added you as a friend.",date:Date.now()});
+ notify("You added "+n+" as a friend.");
+ save();refresh();toast("Friend added");
+};
+
+window.removeFriend=n=>{
  me.friends=me.friends.filter(x=>x!==n);
- let u=findUser(n);if(u)u.followers=u.followers.filter(x=>x!==me.handle);
+ me.following=me.following.filter(x=>x!==n);
+ let u=findUser(n);if(u){u.followers=u.followers.filter(x=>x!==me.handle)}
  save();refresh();
-}
-function buy(n){
+};
+
+window.buyItem=n=>{
  let i=items.find(x=>x.name===n);if(!i)return;
- if(me.inventory.includes(n))return showToast("Already owned");
- if(me.coins<i.price)return showToast("Not enough Korbux");
- me.coins-=i.price;me.inventory.push(n);notify("Purchased "+n);
- save();refresh();showToast("Purchase successful");
-}
-function earnCoins(){
+ if(me.inventory.includes(n))return toast("Already owned");
+ if(me.coins<i.price)return toast("Not enough Korbux");
+ me.coins-=i.price;me.inventory.push(n);me.rap+=i.price;
+ notify("Purchased "+n);
+ save();refresh();toast("Purchase successful");
+};
+
+window.dailyReward=()=>{
  let today=new Date().toDateString();
- if(me.lastReward===today)return showToast("Daily reward already claimed");
- me.lastReward=today;me.coins+=50;save();refresh();showToast("+50 Korbux daily reward!");
-}
-function saveProfile(){
- let h=editHandle.value.trim();
- if(!/^[a-zA-Z0-9_]{3,18}$/.test(h))return showToast("Invalid username");
+ if(me.lastReward===today)return toast("Daily reward already claimed");
+ me.lastReward=today;me.coins+=50;
+ save();refresh();toast("+50 Korbux");
+};
+
+window.openEdit=()=>{
+ $("editName").value=me.name;
+ $("editHandle").value=me.handle;
+ $("editBio").value=me.bio;
+ $("editStatus").value=me.status;
+ $("editBanner").value=me.banner;
+ $("editModal").classList.remove("hidden");
+};
+window.closeEdit=()=>$("editModal").classList.add("hidden");
+
+window.saveProfile=()=>{
+ let h=$("editHandle").value.trim();
+ if(!/^[a-zA-Z0-9_]{3,18}$/.test(h))return toast("Invalid username");
  let other=findUser(h);
- if(other&&other!==me)return showToast("Username already taken");
+ if(other&&other!==me)return toast("Username already taken");
  let old=me.handle;
- me.handle=h;me.name=editName.value.trim()||h;me.bio=editBio.value.slice(0,250);
- me.status=editStatus.value.slice(0,60);me.banner=editBanner.value;
+ me.handle=h;me.name=$("editName").value.trim()||h;
+ me.bio=$("editBio").value.slice(0,250);
+ me.status=$("editStatus").value.slice(0,60);
+ me.banner=$("editBanner").value;
  if(old!==h){
   db.users.forEach(u=>{
    u.friends=u.friends.map(x=>x===old?h:x);
    u.followers=u.followers.map(x=>x===old?h:x);
    u.following=u.following.map(x=>x===old?h:x);
   });
-  localStorage.setItem("zanori_v2_session",h);
+  localStorage.setItem(SESSION,h);
  }
- save();closeModal("profileModal");refresh();showToast("Profile updated");
-}
-function openModal(id){
- if(id==="profileModal"){
- editName.value=me.name;editHandle.value=me.handle;editBio.value=me.bio;editStatus.value=me.status;editBanner.value=me.banner;
- }
- document.getElementById(id).classList.remove("hidden");
-}
-function closeModal(id){document.getElementById(id).classList.add("hidden")}
-function profileTab(tab,button){
- document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");
- let data={
- about:`<div class="panel"><h2>About</h2><p class="muted">${esc(me.bio)}</p></div>`,
- creations:`<div class="panel"><h2>Creations</h2><p class="muted">${me.creations.length?me.creations.map(esc).join(", "):"No creations yet."}</p></div>`,
- collections:`<div class="panel"><h2>Collections</h2><p class="muted">${me.inventory.length?me.inventory.map(esc).join(", "):"No collected items yet."}</p></div>`,
- statistics:`<div class="panel"><h2>Statistics</h2><div class="statsgrid"><div class="stat"><strong>${me.xp}</strong><small>XP</small></div><div class="stat"><strong>${me.level}</strong><small>LEVEL</small></div><div class="stat"><strong>${me.friends.length}</strong><small>FRIENDS</small></div><div class="stat"><strong>${me.played.length}</strong><small>GAMES</small></div></div></div>`
- };
- profileTabContent.innerHTML=data[tab];
-}
-function changeHair(c){
- document.querySelectorAll(".avatar-hair").forEach(x=>x.style.background=c);
- me.hair=c;save();
-}
-function resetAvatar(){
- me.avatar="";me.hair="#401b1b";save();refresh();changeHair(me.hair);showToast("Avatar reset");
-}
-function uploadAvatar(input){
- let f=input.files[0];if(!f)return;
- if(f.size>1500000)return showToast("Choose an image smaller than 1.5MB");
- let reader=new FileReader();
- reader.onload=()=>{me.avatar=reader.result;save();refresh();showToast("Avatar updated")};
- reader.readAsDataURL(f);
-}
-function toggle3D(){
- threeD=!threeD;
- avatarArt.style.transform=threeD?"rotateY(35deg) scale(1.1)":"";
- showToast(threeD?"3D view enabled":"3D view disabled");
-}
-function createExperience(){
- let n=creationName.value.trim();
- if(!n)return showToast("Enter a name first");
- me.creations.push(n);creationName.value="";creationDesc.value="";
- save();refresh();showToast("Experience added to your creations");
-}
-function search(q){
+ save();closeEdit();refresh();toast("Profile saved");
+};
+
+window.profileTab=(tab,button)=>{
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ let content="";
+ if(tab==="about")content=`<div class="panel"><h2>About</h2><p class="muted">${esc(me.bio)}</p><p class="muted">Joined ${new Date(me.created).toLocaleDateString()}</p></div>`;
+ if(tab==="creations")content=`<div class="panel"><h2>Creations</h2>${me.posts.map(p=>`<p>${esc(p.text)}</p>`).join("")||'<p class="muted">Nothing created yet.</p>'}</div>`;
+ if(tab==="collections")content=`<div class="panel"><h2>Collections</h2>${me.inventory.map(esc).join(", ")||"No items collected."}</div>`;
+ if(tab==="statistics")content=`<div class="panel"><h2>Statistics</h2><div class="statsgrid"><div class="stat"><strong>${me.xp}</strong><small>XP</small></div><div class="stat"><strong>${me.level}</strong><small>LEVEL</small></div><div class="stat"><strong>${me.friends.length}</strong><small>FRIENDS</small></div><div class="stat"><strong>${me.played.length}</strong><small>GAMES PLAYED</small></div></div></div>`;
+ $("profileTabContent").innerHTML=content;
+};
+
+window.createPost=()=>{
+ let t=$("postText").value.trim();if(!t)return toast("Write something first");
+ me.posts.unshift({text:t,date:Date.now()});
+ $("postText").value="";
+ notify("Your post was published.");
+ save();refresh();toast("Post published");
+};
+
+window.joinCommunity=n=>toast("Community preview: "+n);
+
+window.collectKorimon=()=>{
+ let all=["🐉","🦊","🐺","🐸","🐙","🦄","🐲","🐼"];
+ let k=all[Math.floor(Math.random()*all.length)];
+ if(me.korimons.includes(k))return toast("You already have this Korimon!");
+ me.korimons.push(k);save();refresh();toast("You discovered a Korimon!");
+};
+
+window.sendTrade=()=>{
+ let friend=$("tradeFriend").value,item=$("tradeItem").value;
+ if(!friend||!item)return toast("Select a friend and item");
+ let target=findUser(friend);
+ if(!target)return toast("Friend not found");
+ me.inventory=me.inventory.filter(x=>x!==item);
+ target.inventory.push(item);
+ me.trades.unshift("Sent "+item+" to "+friend);
+ target.trades.unshift("Received "+item+" from "+me.handle);
+ notify("Trade sent: "+item);
+ target.notifications.unshift({text:"Received "+item+" from "+me.handle,date:Date.now()});
+ save();refresh();toast("Trade completed");
+};
+
+window.searchUsers=q=>{
  if(!q.trim())return;
  navigate("friends");
- suggestions.innerHTML=db.users.filter(u=>u.handle!==me.handle&&u.handle.toLowerCase().includes(q.toLowerCase())).map(u=>userRow(u.handle,!me.friends.includes(u.handle))).join("")||'<p class="muted">No players found.</p>';
+ $("suggestions").innerHTML=db.users.filter(u=>u.handle!==me.handle&&u.handle.toLowerCase().includes(q.toLowerCase())).map(u=>userRow(u.handle,!me.friends.includes(u.handle))).join("")||'<p class="muted">No players found.</p>';
+};
+
+window.startChat=n=>{
+ activeChat=n;
+ $("chatWindow").classList.remove("hidden");
+ if(!me.messages[n])me.messages[n]=[];
+ renderChat();
+};
+function renderChat(){
+ let messages=me.messages[activeChat]||[];
+ $("chatMessages").innerHTML=messages.map(m=>`<p><b>${esc(m.from)}:</b> ${esc(m.text)}</p>`).join("");
 }
-function toggleChat(){chatOpen=!chatOpen;chatWindow.classList.toggle("hidden",!chatOpen)}
-function sendChat(){
- let t=chatInput.value.trim();if(!t)return;
- let p=document.createElement("p");p.textContent=me.name+": "+t;chatMessages.appendChild(p);
- chatInput.value="";chatMessages.scrollTop=chatMessages.scrollHeight;
-}
+window.sendChat=()=>{
+ let t=$("chatInput").value.trim();if(!t)return;
+ if(!activeChat)return toast("Select a friend first");
+ let target=findUser(activeChat);
+ if(!target)return toast("Friend unavailable");
+ me.messages[activeChat]??=[];
+ target.messages[me.handle]??=[];
+ let m={from:me.handle,text:t,date:Date.now()};
+ me.messages[activeChat].push(m);
+ target.messages[me.handle].push(m);
+ $("chatInput").value="";
+ save();renderChat();
+};
+window.toggleChat=()=>{
+ $("chatWindow").classList.toggle("hidden");
+};
+window.toggleSnow=on=>$("snow").style.display=on?"block":"none";
+
 function makeSnow(){
- snow.innerHTML="";
+ $("snow").innerHTML="";
  for(let i=0;i<45;i++){
-  let s=document.createElement("div");s.className="snowflake";s.textContent="❄";
-  s.style.left=Math.random()*100+"%";s.style.fontSize=(7+Math.random()*10)+"px";
-  s.style.animationDuration=(6+Math.random()*12)+"s";
+  let s=document.createElement("div");
+  s.className="snowflake";s.textContent="❄";
+  s.style.left=Math.random()*100+"%";
+  s.style.fontSize=(7+Math.random()*10)+"px";
+  s.style.animationDuration=(7+Math.random()*12)+"s";
   s.style.animationDelay=(-Math.random()*15)+"s";
-  snow.appendChild(s);
+  $("snow").appendChild(s);
  }
 }
-function toggleSnow(on){snow.style.display=on?"block":"none"}
 
-let saved=localStorage.getItem("zanori_v2_session");
+let saved=localStorage.getItem(SESSION);
 if(saved&&findUser(saved)){me=findUser(saved);openApp()}
+window.addEventListener("resize",resize3D);
 </script>
 </body>
 </html>
