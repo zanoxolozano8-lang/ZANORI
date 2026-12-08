@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZANORI</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--border:#292929;--text:#fff;--muted:#999;--red:#e32636}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#auth{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.authbox{width:100%;max-width:390px;background:#111;border:1px solid #292929;border-radius:16px;padding:30px}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;color:white}
+.logo span{color:var(--red)}
+.subtitle{color:#888;font-size:13px;margin:8px 0 25px}
+.field{width:100%;padding:13px;background:#080808;color:white;border:1px solid #333;border-radius:8px;margin:7px 0;outline:none}
+.field:focus{border-color:var(--red)}
+.primary{background:var(--red);color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:bold}
+.primary:hover{filter:brightness(1.15)}
+.secondary{background:#252525;color:white;border:1px solid #333;border-radius:8px;padding:10px 15px}
+#app{min-height:100vh}
+.topbar{height:65px;background:#0d0d0d;border-bottom:1px solid #242424;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:5}
+.search{background:#191919;border:1px solid #333;color:white;padding:10px 14px;border-radius:8px;width:min(300px,35vw)}
+.layout{display:flex;max-width:1450px;margin:auto}
+.sidebar{width:220px;min-height:calc(100vh - 65px);padding:20px 12px;border-right:1px solid #222;flex-shrink:0}
+.navbtn{display:flex;width:100%;align-items:center;gap:13px;padding:13px;border:0;background:transparent;color:#aaa;border-radius:8px;text-align:left;margin:3px 0}
+.navbtn:hover,.navbtn.active{background:#202020;color:white}
+.navbtn.active{border-left:3px solid var(--red)}
+.main{flex:1;min-width:0;padding:25px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:17px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 15px}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:#151515;padding:17px;border:1px solid #292929;border-radius:10px}
+.stat strong{display:block;font-size:24px;margin-bottom:5px}
+.stat small{color:#888}
+.profile-banner{height:150px;background:linear-gradient(120deg,#26070b,#9d1828,#170609);border-radius:10px}
+.profile-info{display:flex;align-items:center;gap:15px;margin-top:-35px;padding:0 15px;flex-wrap:wrap}
+.avatar{width:85px;height:85px;border-radius:50%;background:#292929;border:4px solid #111;display:grid;place-items:center;font-size:35px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-name{padding-top:35px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px}
+.game{background:#171717;border:1px solid #303030;border-radius:11px;overflow:hidden}
+.game-art{height:110px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#291014,#171717)}
+.game-info{padding:13px}
+.game-info p{font-size:12px;color:#999}
+.game-info button{width:100%;margin-top:8px}
+.item{padding:15px;background:#181818;border:1px solid #333;border-radius:10px;text-align:center}
+.item-icon{font-size:32px;margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{height:9px;background:#292929;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--red);width:0}
+.userrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #292929}
+.smallavatar{width:42px;height:42px;border-radius:50%;background:#292929;display:grid;place-items:center}
+.notice{padding:14px;border-bottom:1px solid #292929;color:#ddd}
+.danger{color:#ff6464}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:10px 5px}
+ .navbtn{justify-content:center;font-size:0;padding:14px 5px}
+ .navbtn span{font-size:19px}
+ .main{padding:14px}
+ .topbar{padding:0 12px}
+ .search{width:125px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .logo{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div id="auth">
+ <div class="authbox">
+  <div class="logo">ZANO<span>RI</span></div>
+  <div class="subtitle">YOUR GAMING WORLD STARTS HERE.</div>
+  <div id="loginForm">
+   <h2>Welcome back</h2>
+   <input class="field" id="loginUser" placeholder="Username">
+   <input class="field" id="loginPass" type="password" placeholder="Password">
+   <button class="primary" style="width:100%;margin-top:12px" onclick="login()">LOGIN</button>
+   <p class="muted">Don't have an account? <a href="#" onclick="showRegister()" style="color:#ff4555">Create one</a></p>
+  </div>
+  <div id="registerForm" class="hidden">
+   <h2>Create your account</h2>
+   <input class="field" id="regUser" placeholder="Choose username">
+   <input class="field" id="regPass" type="password" placeholder="Choose password">
+   <button class="primary" style="width:100%;margin-top:12px" onclick="register()">CREATE ACCOUNT</button>
+   <p class="muted">Already registered? <a href="#" onclick="showLogin()" style="color:#ff4555">Login</a></p>
+  </div>
+  <p class="muted" id="authMessage"></p>
+ </div>
+</div>
+
+<div id="app" class="hidden">
+ <header class="topbar">
+  <div class="logo">ZANO<span>RI</span></div>
+  <input class="search" id="globalSearch" placeholder="Search users..." oninput="searchUsers(this.value)">
+  <div class="row">
+   <button class="secondary" onclick="navigate('notifications')">♢ <span id="noticeCount">0</span></button>
+   <button class="secondary" onclick="logout()">Logout</button>
+  </div>
+ </header>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <button class="navbtn active" data-page="home" onclick="navigate('home')"><span>⌂</span> Home</button>
+   <button class="navbtn" data-page="games" onclick="navigate('games')"><span>🎮</span> Games</button>
+   <button class="navbtn" data-page="profile" onclick="navigate('profile')"><span>◉</span> Profile</button>
+   <button class="navbtn" data-page="friends" onclick="navigate('friends')"><span>♧</span> Friends</button>
+   <button class="navbtn" data-page="inventory" onclick="navigate('inventory')"><span>▣</span> Inventory</button>
+   <button class="navbtn" data-page="leaderboard" onclick="navigate('leaderboard')"><span>♛</span> Leaderboard</button>
+   <button class="navbtn" data-page="notifications" onclick="navigate('notifications')"><span>♢</span> Notifications</button>
+   <button class="navbtn" data-page="settings" onclick="navigate('settings')"><span>⚙</span> Settings</button>
+  </aside>
+
+  <main class="main">
+   <section id="home" class="page">
+    <div class="card">
+     <h1>Welcome to ZANORI</h1>
+     <p class="muted">Discover games, meet players and build your gaming identity.</p>
+     <button class="primary" onclick="navigate('games')">EXPLORE GAMES</button>
+    </div>
+    <div class="stats">
+     <div class="stat"><strong id="homeLevel">1</strong><small>LEVEL</small></div>
+     <div class="stat"><strong id="homeXP">0</strong><small>TOTAL XP</small></div>
+     <div class="stat"><strong id="homeFriends">0</strong><small>FRIENDS</small></div>
+     <div class="stat"><strong id="homeFollowers">0</strong><small>FOLLOWERS</small></div>
+    </div>
+    <div class="card">
+     <h2>Your progress</h2>
+     <div class="row"><span id="xpText">Level 1</span><span class="muted" id="xpNumbers">0/100 XP</span></div>
+     <div class="progress"><div id="xpBar"></div></div>
+    </div>
+    <div class="card">
+     <h2>Featured games</h2>
+     <div class="grid" id="featuredGames"></div>
+    </div>
+    <div class="card">
+     <h2>Platform activity</h2>
+     <p class="muted">Welcome to the ZANORI community. Your gaming journey starts here.</p>
+    </div>
+   </section>
+
+   <section id="games" class="page hidden">
+    <h1>Discover Games</h1><p class="muted">Choose a game to add it to your played games.</p>
+    <div class="grid" id="gamesGrid"></div>
+   </section>
+
+   <section id="profile" class="page hidden">
+    <div class="card">
+     <div class="profile-banner" id="profileBanner"></div>
+     <div class="profile-info">
+      <div class="avatar" id="profileAvatar">👤</div>
+      <div class="profile-name"><h2 id="profileName">Player</h2><p class="muted" id="profileBio">ZANORI player</p></div>
+      <button class="secondary" onclick="navigate('settings')">EDIT PROFILE</button>
+     </div>
+     <div class="stats">
+      <div class="stat"><strong id="profileLevel">1</strong><small>LEVEL</small></div>
+      <div class="stat"><strong id="profileXP">0</strong><small>XP</small></div>
+      <div class="stat"><strong id="profileFriends">0</strong><small>FRIENDS</small></div>
+      <div class="stat"><strong id="profileFollowers">0</strong><small>FOLLOWERS</small></div>
+     </div>
+    </div>
+    <div class="card"><h2>About me</h2><p id="aboutText" class="muted">No description yet.</p></div>
+    <div class="card"><h2>Recently played</h2><div id="playedGames" class="grid"></div></div>
+   </section>
+
+   <section id="friends" class="page hidden">
+    <h1>Friends</h1><p class="muted">Connect with other ZANORI players.</p>
+    <div class="card"><h2>Your friends</h2><div id="friendsList"></div></div>
+    <div class="card"><h2>Players to discover</h2><div id="suggestions"></div></div>
+   </section>
+
+   <section id="inventory" class="page hidden">
+    <h1>Inventory</h1><p class="muted">Your collected cosmetics and items.</p>
+    <div class="grid" id="inventoryGrid"></div>
+   </section>
+
+   <section id="leaderboard" class="page hidden">
+    <h1>Leaderboard</h1><p class="muted">Top players by XP.</p>
+    <div class="card" id="leaderboardList"></div>
+   </section>
+
+   <section id="notifications" class="page hidden">
+    <h1>Notifications</h1>
+    <div class="card" id="notificationList"></div>
+   </section>
+
+   <section id="settings" class="page hidden">
+    <h1>Settings</h1>
+    <div class="card">
+     <h2>Profile customization</h2>
+     <label class="muted">Display username</label>
+     <input class="field" id="editUsername" placeholder="Username">
+     <label class="muted">Bio</label>
+     <input class="field" id="editBio" placeholder="Write something about yourself">
+     <label class="muted">Avatar emoji</label>
+     <input class="field" id="editAvatar" placeholder="👤">
+     <label class="muted">Banner colour</label>
+     <input class="field" id="editBanner" type="color" value="#9d1828">
+     <button class="primary" onclick="saveProfile()">SAVE CHANGES</button>
+    </div>
+    <div class="card">
+     <h2>Account</h2>
+     <p class="muted">Your account is stored in this browser.</p>
+     <button class="secondary" onclick="logout()">LOG OUT</button>
+     <button class="secondary danger" onclick="deleteAccount()">DELETE ACCOUNT</button>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+
+<script>
+const DBKEY="zanori_database_v1";
+const SESSION="zanori_session";
+
+let db=JSON.parse(localStorage.getItem(DBKEY)||'{"users":[]}');
+let current=null;
+
+const games=[
+ {name:"RIVALS",icon:"⚔️",description:"Competitive arena battles"},
+ {name:"OBBY WORLD",icon:"🏃",description:"Challenge your parkour skills"},
+ {name:"TOWER CLIMB",icon:"🗼",description:"Climb to the top"},
+ {name:"BATTLE ZONE",icon:"🎯",description:"Enter the action"},
+ {name:"RACING X",icon:"🏎️",description:"Race against the clock"},
+ {name:"SURVIVAL",icon:"🌋",description:"Test your survival skills"},
+ {name:"PET WORLD",icon:"🐾",description:"Collect your favourite pets"},
+ {name:"CITY LIFE",icon:"🏙️",description:"Explore a virtual city"}
+];
+
+const shopItems=[
+ {name:"Red Crown",icon:"👑",cost:100},
+ {name:"Black Wings",icon:"🪽",cost:150},
+ {name:"Golden Star",icon:"⭐",cost:200},
+ {name:"Dark Glasses",icon:"🕶️",cost:75},
+ {name:"Diamond",icon:"💎",cost:300},
+ {name:"Fire Aura",icon:"🔥",cost:250}
+];
+
+function saveDB(){localStorage.setItem(DBKEY,JSON.stringify(db))}
+function getUser(name){return db.users.find(u=>u.username.toLowerCase()===name.toLowerCase())}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showLogin(){loginForm.classList.remove("hidden");registerForm.classList.add("hidden");authMessage.textContent=""}
+function showRegister(){loginForm.classList.add("hidden");registerForm.classList.remove("hidden");authMessage.textContent=""}
+
+function register(){
+ let username=regUser.value.trim();
+ let password=regPass.value;
+ if(username.length<3||username.length>18){authMessage.textContent="Username must be 3–18 characters.";return}
+ if(!/^[a-zA-Z0-9_]+$/.test(username)){authMessage.textContent="Use letters, numbers and underscores only.";return}
+ if(password.length<4){authMessage.textContent="Password must be at least 4 characters.";return}
+ if(getUser(username)){authMessage.textContent="Username already exists.";return}
+
+ let user={
+  username,password,bio:"Welcome to my ZANORI profile.",
+  avatar:"👤",banner:"#9d1828",xp:0,level:1,
+  friends:[],followers:[],following:[],
+  inventory:[],played:[],notifications:[],
+  created:Date.now()
+ };
+ db.users.push(user);saveDB();
+ current=user;localStorage.setItem(SESSION,username);
+ openApp();
+}
+
+function login(){
+ let username=loginUser.value.trim();
+ let password=loginPass.value;
+ let user=getUser(username);
+ if(!user||user.password!==password){authMessage.textContent="Incorrect username or password.";return}
+ current=user;localStorage.setItem(SESSION,user.username);openApp();
+}
+
+function openApp(){
+ auth.classList.add("hidden");app.classList.remove("hidden");
+ refresh();
+}
+
+function logout(){
+ current=null;localStorage.removeItem(SESSION);
+ app.classList.add("hidden");auth.classList.remove("hidden");showLogin();
+}
+
+function navigate(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ refresh();
+}
+
+function addXP(amount){
+ current.xp+=amount;
+ let newLevel=Math.floor(current.xp/100)+1;
+ if(newLevel>current.level){
+  current.notifications.unshift("You reached level "+newLevel+"!");
+  current.level=newLevel;
+ }
+ saveDB();refresh();
+}
+
+function gameCard(g){
+ return `<div class="game">
+ <div class="game-art">${g.icon}</div>
+ <div class="game-info"><strong>${escapeHTML(g.name)}</strong>
+ <p>${escapeHTML(g.description)}</p>
+ <button class="primary" onclick="playGame('${escapeHTML(g.name)}')">PLAY</button></div></div>`;
+}
+
+function playGame(name){
+ if(!current.played.includes(name))current.played.unshift(name);
+ addXP(10);
+ current.notifications.unshift("You played "+name+". You earned 10 XP.");
+ saveDB();
+ alert(name+" added to your played games. +10 XP!");
+}
+
+function refresh(){
+ if(!current)return;
+ let xp=current.xp;
+ let level=current.level;
+ let progress=xp%100;
+ let friends=current.friends.length;
+ let followers=current.followers.length;
+
+ homeLevel.textContent=level;
+ homeXP.textContent=xp;
+ homeFriends.textContent=friends;
+ homeFollowers.textContent=followers;
+ xpText.textContent="Level "+level;
+ xpNumbers.textContent=progress+"/100 XP";
+ xpBar.style.width=progress+"%";
+
+ profileName.textContent=current.username;
+ profileBio.textContent=current.bio;
+ profileAvatar.textContent=current.avatar;
+ profileBanner.style.background=`linear-gradient(120deg,#26070b,${current.banner},#170609)`;
+ profileLevel.textContent=level;
+ profileXP.textContent=xp;
+ profileFriends.textContent=friends;
+ profileFollowers.textContent=followers;
+ aboutText.textContent=current.bio;
+
+ featuredGames.innerHTML=games.slice(0,4).map(gameCard).join("");
+ gamesGrid.innerHTML=games.map(gameCard).join("");
+
+ playedGames.innerHTML=current.played.length?
+ current.played.map(n=>gameCard(games.find(g=>g.name===n)||{name:n,icon:"🎮",description:"Played game"})).join("")
+ :'<p class="muted">You have not played any games yet.</p>';
+
+ friendsList.innerHTML=current.friends.length?
+ current.friends.map(n=>userRow(n,true)).join("")
+ :'<p class="muted">You have no friends yet.</p>';
+
+ suggestions.innerHTML=db.users.filter(u=>u.username!==current.username&&!current.friends.includes(u.username)).map(u=>userRow(u.username,false)).join("")||'<p class="muted">No other players yet.</p>';
+
+ inventoryGrid.innerHTML=shopItems.map(i=>{
+ let owned=current.inventory.includes(i.name);
+ return `<div class="item"><div class="item-icon">${i.icon}</div><strong>${i.name}</strong><p class="muted">${owned?"Owned":i.cost+" XP"}</p><button class="${owned?"secondary":"primary"}" onclick="buyItem('${i.name}')">${owned?"OWNED":"BUY"}</button></div>`;
+ }).join("");
+
+ leaderboardList.innerHTML=[...db.users].sort((a,b)=>b.xp-a.xp).map((u,i)=>`
+ <div class="userrow"><strong>#${i+1}</strong><div class="smallavatar">${escapeHTML(u.avatar)}</div><div style="flex:1"><strong>${escapeHTML(u.username)}</strong><p class="muted">Level ${u.level}</p></div><strong>${u.xp} XP</strong></div>`).join("");
+
+ notificationList.innerHTML=current.notifications.length?
+ current.notifications.map(n=>`<div class="notice">♢ ${escapeHTML(n)}</div>`).join("")
+ :'<p class="muted">No notifications yet.</p>';
+
+ noticeCount.textContent=current.notifications.length;
+ editUsername.value=current.username;
+ editBio.value=current.bio;
+ editAvatar.value=current.avatar;
+ editBanner.value=current.banner;
+ saveDB();
+}
+
+function userRow(name,isFriend){
+ let u=getUser(name);
+ if(!u)return "";
+ return `<div class="userrow">
+ <div class="smallavatar">${escapeHTML(u.avatar)}</div>
+ <div style="flex:1"><strong>${escapeHTML(u.username)}</strong><p class="muted">Level ${u.level}</p></div>
+ ${isFriend?
+ `<button class="secondary" onclick="removeFriend('${escapeHTML(name)}')">REMOVE</button>`:
+ `<button class="primary" onclick="addFriend('${escapeHTML(name)}')">ADD FRIEND</button>`}
+ </div>`;
+}
+
+function addFriend(name){
+ if(!getUser(name)||name===current.username||current.friends.includes(name))return;
+ current.friends.push(name);
+ let target=getUser(name);
+ target.followers=target.followers||[];
+ if(!target.followers.includes(current.username))target.followers.push(current.username);
+ target.notifications.unshift(current.username+" added you as a friend.");
+ current.notifications.unshift("You added "+name+" as a friend.");
+ saveDB();refresh();
+}
+
+function removeFriend(name){
+ current.friends=current.friends.filter(n=>n!==name);
+ let target=getUser(name);
+ if(target)target.followers=target.followers.filter(n=>n!==current.username);
+ saveDB();refresh();
+}
+
+function buyItem(name){
+ let item=shopItems.find(i=>i.name===name);
+ if(!item||current.inventory.includes(name))return;
+ if(current.xp<item.cost){alert("Not enough XP!");return}
+ current.xp-=item.cost;
+ current.inventory.push(name);
+ current.notifications.unshift("You purchased "+name+".");
+ saveDB();refresh();
+}
+
+function saveProfile(){
+ let username=editUsername.value.trim();
+ if(username.length<3||username.length>18||!/^[a-zA-Z0-9_]+$/.test(username)){alert("Invalid username.");return}
+ let existing=getUser(username);
+ if(existing&&existing!==current){alert("Username already taken.");return}
+ let old=current.username;
+ current.username=username;
+ current.bio=editBio.value.slice(0,100);
+ current.avatar=editAvatar.value.slice(0,5)||"👤";
+ current.banner=editBanner.value;
+ if(old!==username){
+  db.users.forEach(u=>{
+   u.friends=u.friends.map(n=>n===old?username:n);
+   u.followers=u.followers.map(n=>n===old?username:n);
+   u.following=u.following.map(n=>n===old?username:n);
+  });
+  localStorage.setItem(SESSION,username);
+ }
+ saveDB();refresh();
+ alert("Profile updated!");
+}
+
+function searchUsers(query){
+ if(!current)return;
+ if(!query.trim())return;
+ navigate("friends");
+ let q=query.toLowerCase();
+ suggestions.innerHTML=db.users.filter(u=>u.username.toLowerCase().includes(q)&&u.username!==current.username).map(u=>userRow(u.username,current.friends.includes(u.username))).join("")||'<p class="muted">No players found.</p>';
+}
+
+function deleteAccount(){
+ if(!confirm("Permanently delete your account?"))return;
+ db.users=db.users.filter(u=>u!==current);
+ saveDB();logout();
+}
+
+let session=localStorage.getItem(SESSION);
+if(session&&getUser(session)){current=getUser(session);openApp();}
+</script>
+</body>
+</html>
